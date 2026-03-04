@@ -60,7 +60,7 @@ class Relatorio:
             out_tex.write("\\textbf{Solicitações anteriores:} %s\n\n" % sol_ant_str)
 
             out_tex.write("\\vspace{0.5cm}\n")
-            out_tex.write("\\textbf{Disciplinas deferidas com espera de cumprimento de pré-requisito:} ao cumprir o pré-requisito, apresentar este formulário assinado junto com o histórico escolar da Coordenação do Curso para a validação.\n")
+            out_tex.write("{\\color{red}{\\textbf{Disciplinas deferidas com espera de cumprimento de pré-requisito.} Ao cumprir o pré-requisito, a validação não ocorre automaticamente no CAGR. Deve ser apresentado este formulário assinado junto com o histórico escolar na Coordenação do Curso para a validação.}}\n")
             out_tex.write("\n")
 
             dados_validacoes = banco.pegar_validacoes_pedido(matricula_ufsc, data_analise)
@@ -261,5 +261,7 @@ class Relatorio:
         if "indeferido" in decisao.lower():
             figura = "indeferido.png"
         if "indeferido" not in decisao.lower() and "requisito" in decisao.lower():
+            figura = "deferido_com_pendencias.png"
+        if "pendência" in decisao.lower():
             figura = "deferido_com_pendencias.png"
         return figura
