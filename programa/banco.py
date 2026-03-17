@@ -234,6 +234,19 @@ class BancoValidacoes:
         self.cursor.execute(query, (matricula, self.string_to_date(data_analise)))
         return self.cursor.fetchall()
 
+    def tem_espera_prereq(self, matricula, data_analise):
+        self.cursor.execute("""
+                            SELECT EXISTS (SELECT 1
+                                           FROM validacoes
+                                           WHERE matricula = %s
+                                             AND data_analise = %s
+                                             AND decisao = 'Deferido com espera de cumprimento de pré-requisito')
+                            """, (matricula, self.string_to_date(data_analise)))
+
+        return self.cursor.fetchone()[0]
+
+
+
     def pega_solicitacoes_anteriores(self, matricula, data_analise):
         query = """
                 SELECT DISTINCT data_analise

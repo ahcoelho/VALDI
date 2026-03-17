@@ -281,21 +281,21 @@ class GUI:
         texto_ecv = "%s - %s\n\nEmenta: %s\n\nTipo: %s\nCarga horária (ha): %s\nEquivalências: %s\nPré-requisitos: %s" % (codigos, titulos, ementas, tipos, chs, equivalencias, pre_requisitos)
         self.txt_disciplina.insert(tk.END, texto_ecv)
 
-        nome_origem = ementa_origem = ch_origem = decisao = nota = professor_avaliador = observacoes = comparacao_ia = None
-        dados = self.banco.carregar_validacao(self.config["aluno_matricula"], self.data_analise, codigo_ecv, codigo_origem)
-        if dados:
-            nome_origem, ementa_origem, ch_origem, decisao, nota, professor_avaliador, observacoes, comparacao_ia = dados
-
-        nome_db = ementa_db = ch_db = None
-        dados_existentes = self.banco.pega_nome_ementa_ch_existente(codigo_origem)
-        if dados_existentes:
-            nome_db, ementa_db, ch_db = dados_existentes
+        nome_origem = ementa_origem = ch_origem = decisao = nota = professor_avaliador = observacoes = comparacao_ia = nome_db = ementa_db = ch_db = None
 
         dados_mesmo_codigo = self.banco.pega_dados_mesmo_codigo(codigo_origem)
         if dados_mesmo_codigo:
             nome_db, ementa_db, ch_db = dados_mesmo_codigo
             observacoes = "Mesmo código." if observacoes is None else observacoes
-            decisao = "Deferido" if self.var_decisao.get() == '' else self.var_decisao.get()
+            decisao = "Deferido"
+
+        dados_existentes = self.banco.pega_nome_ementa_ch_existente(codigo_origem)
+        if dados_existentes:
+            nome_db, ementa_db, ch_db = dados_existentes
+
+        dados = self.banco.carregar_validacao(self.config["aluno_matricula"], self.data_analise, codigo_ecv, codigo_origem)
+        if dados:
+            nome_origem, ementa_origem, ch_origem, decisao, nota, professor_avaliador, observacoes, comparacao_ia = dados
 
         self.entry_nome_origem.insert(0, nome_origem or nome_db or "")
         self.txt_ementa_cursada.insert("1.0", ementa_origem or ementa_db or "")

@@ -59,9 +59,10 @@ class Relatorio:
             sol_ant_str = "nenhuma" if solicitacoes_anteriores is None else solicitacoes_anteriores
             out_tex.write("\\textbf{Solicitações anteriores:} %s\n\n" % sol_ant_str)
 
-            out_tex.write("\\vspace{0.5cm}\n")
-            out_tex.write("{\\color{red}{\\textbf{Disciplinas deferidas com espera de cumprimento de pré-requisito.} Ao cumprir o pré-requisito, a validação não ocorre automaticamente no CAGR. Deve ser apresentado este formulário assinado junto com o histórico escolar na Coordenação do Curso para a validação.}}\n")
-            out_tex.write("\n")
+            if banco.tem_espera_prereq(matricula_ufsc, data_analise):
+                out_tex.write("\\vspace{0.5cm}\n")
+                out_tex.write("{\\color{red}{\\textbf{Disciplinas deferidas com espera de cumprimento de pré-requisito.} Ao cumprir o pré-requisito, a validação não ocorre automaticamente no CAGR. Deve ser apresentado este formulário assinado junto com o histórico escolar na Coordenação do Curso para a validação.}}\n")
+                out_tex.write("\n")
 
             dados_validacoes = banco.pegar_validacoes_pedido(matricula_ufsc, data_analise)
 
